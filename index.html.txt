@@ -1,0 +1,439 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informasi Tahu | Zentro Template</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href='https://fonts.googleapis.com/css?family=Roboto:400,500' rel='stylesheet' type='text/css'>
+    
+    <style>
+        /* Template 2076 Zentro */
+        body {
+            background: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 400;
+            position: relative;
+        }
+
+        .heading {
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        .subheading {
+            font-size: 16px;
+            padding-bottom: 60px;
+        }
+
+        p {
+            color: #848484;
+            font-weight: 400;
+            font-size: 16px;
+            letter-spacing: 0.4px;
+            line-height: 28px;
+        }
+
+        hr {
+            border-top: 2px solid #828282;
+            width: 120px;
+        }
+
+        #menu, #gallery, #team {
+            padding-top: 100px;
+            padding-bottom: 100px;
+        }
+        #menu, #contact {
+            background: #f0f0f0;
+        }
+
+        .parallax-section {
+            background-attachment: fixed !important;
+            background-size: cover !important;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99999;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-flex-flow: row nowrap;
+            -ms-flex-flow: row nowrap;
+            flex-flow: row nowrap;
+            -webkit-justify-content: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            background: #fff;
+        }
+        .sk-spinner-pulse {
+            width: 40px;
+            height: 40px;
+            background-color: #F6D76B;
+            border-radius: 100%;
+            -webkit-animation: sk-pulseScaleOut 1s infinite ease-in-out;
+            animation: sk-pulseScaleOut 1s infinite ease-in-out;
+        }
+
+        @-webkit-keyframes sk-pulseScaleOut {
+            0% { -webkit-transform: scale(0); transform: scale(0); }
+            100% { -webkit-transform: scale(1); transform: scale(1); opacity: 0; }
+        }
+        @keyframes sk-pulseScaleOut {
+            0% { -webkit-transform: scale(0); transform: scale(0); }
+            100% { -webkit-transform: scale(1); transform: scale(1); opacity: 0; }
+        }
+
+        /* Navigation */
+        .navbar-default {
+            background: #ffffff;
+            box-shadow: 0px 2px 8px 0px rgba(50, 50, 50, 0.04);
+            border: none;
+            margin-bottom: 0;
+        }
+        .navbar-brand, .navbar-nav li a {
+            line-height: 28px;
+        }
+        .navbar-default .navbar-brand {
+            color: #5C5C5C;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .navbar-default .navbar-nav li a {
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* Home Section */
+        #home {
+            background: url('450.jpg') 50% 0 repeat-y fixed;
+            -webkit-background-size: cover;
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            position: relative;
+        }
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+        #home .container {
+            position: relative;
+            z-index: 2;
+        }
+        #home h1 {
+            font-size: 28px;
+            letter-spacing: 8px;
+            font-style: normal;
+            padding-top: 10px;
+            font-weight: 700;
+        }
+        #home .btn {
+            background: transparent;
+            border-radius: 0;
+            border: 3px solid #ffffff;
+            color: #ffffff;
+            font-weight: bold;
+            letter-spacing: 2px;
+            padding: 16px 42px;
+            margin-top: 40px;
+            transition: all 0.4s ease-in-out;
+        }
+        #home .btn:hover {
+            background: #ffffff;
+            color: #202020;
+        }
+
+        /* General Sections */
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title h2 {
+            font-size: 26px;
+            font-weight: 600;
+            color: #333;
+        }
+        .section-title hr {
+            margin: 20px auto;
+        }
+
+        /* Content Styling */
+        .info-block {
+            margin-bottom: 40px;
+        }
+        .info-block h3 {
+            font-size: 20px;
+            color: #5C5C5C;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .info-block ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .info-block ul li {
+            padding: 5px 0;
+            color: #848484;
+            font-size: 16px;
+            line-height: 26px;
+        }
+
+        /* Footer */
+        footer {
+            background: #343434;
+            color: #ffffff;
+            padding-top: 80px;
+            padding-bottom: 80px;
+            text-align: center;
+        }
+        footer p {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="sk-spinner sk-spinner-pulse"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-default navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="#">TAHU</a>
+            </div>
+
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="#home">BERANDA</a></li>
+                    <li><a href="#deskripsi">DESKRIPSI</a></li>
+                    <li><a href="#gizi">GIZI & MANFAAT</a></li>
+                    <li><a href="#jenis">JENIS TAHU</a></li>
+                    <li><a href="#proses">PEMBUATAN</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="parallax-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <h1>MAKANAN TRADISIONAL INDONESIA</h1>
+                    <h2>TAHU</h2>
+                    <a href="#deskripsi" class="btn btn-default">PELAJARI LEBIH LANJUT</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deskripsi Umum -->
+    <section id="deskripsi">
+        <div class="container">
+            <div class="section-title">
+                <h2>Apa itu Tahu?</h2>
+                <hr>
+            </div>
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2 col-sm-12">
+                    <p>Tahu adalah makanan populer di Indonesia yang terbuat dari endapan biji kedelai yang mengalami koagulasi. Tahu adalah makanan padat yang terbuat dari sari biji kedelai yang mengalami proses pengendapan (koagulasi). Makanan ini memiliki tekstur lembut, warna alami putih, dan rasa yang cenderung netral, sehingga sangat mudah menyerap bumbu masakan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kandungan Gizi & Manfaat -->
+    <section id="gizi" style="background: #f0f0f0;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kandungan Gizi & Manfaat Kesehatan</h2>
+                <hr>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-6">
+                    <div class="info-block">
+                        <h3>🥗 Kandungan Gizi (per 100 gram)</h3>
+                        <ul>
+                            <li>Kalori: 76 kkal</li>
+                            <li>Protein: 8 gram</li>
+                            <li>Lemak: 4,8 gram</li>
+                            <li>Karbohidrat: 1,9 gram</li>
+                            <li>Kalsium: 350 mg</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <div class="info-block">
+                        <h3>💡 Manfaat Kesehatan</h3>
+                        <ul>
+                            <li><strong>Sumber Protein:</strong> Pengganti daging yang baik bagi vegetarian.</li>
+                            <li><strong>Kesehatan Jantung:</strong> Kandungan isoflavon membantu menurunkan kolesterol jahat (LDL).</li>
+                            <li><strong>Kepadatan Tulang:</strong> Tinggi kalsium untuk mencegah osteoporosis.</li>
+                            <li><strong>Manajemen Berat Badan:</strong> Rendah kalori namun padat gizi.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jenis Tahu -->
+    <section id="jenis">
+        <div class="container">
+            <div class="section-title">
+                <h2>🍽️ Jenis Tahu Populer di Indonesia</h2>
+                <hr>
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="info-block text-center">
+                        <h3>Tahu Putih</h3>
+                        <p>Tekstur padat, cocok untuk sup atau digoreng.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="info-block text-center">
+                        <h3>Tahu Kuning (Kediri)</h3>
+                        <p>Tekstur kenyal, diwarnai alami menggunakan kunyit.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="info-block text-center">
+                        <h3>Tahu Sumedang</h3>
+                        <p>Berongga di dalam, kulit renyah setelah digoreng.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="info-block text-center">
+                        <h3>Tahu Sutera</h3>
+                        <p>Sangat lembut, cocok untuk hidangan berkuah atau puding.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proses Pembuatan & Karakteristik -->
+    <section id="proses" style="background: #f0f0f0;">
+        <div class="container">
+            <div class="section-title">
+                <h2>🔬 Proses Pembuatan & Karakteristik</h2>
+                <hr>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="info-block">
+                        <h3>Proses Pembuatan</h3>
+                        <ul>
+                            <li><strong>Penggilingan:</strong> Biji kedelai direndam lalu digiling bersama air.</li>
+                            <li><strong>Penyaringan:</strong> Bubur kedelai diperas untuk diambil susu kedelainya.</li>
+                            <li><strong>Perebusan:</strong> Susu kedelai direbus hingga matang.</li>
+                            <li><strong>Pengendapan:</strong> Cairan asam atau garam mineral ditambahkan agar protein menggumpal.</li>
+                            <li><strong>Pencetakan:</strong> Gumpalan protein dipres untuk membuang air dan membentuk balok tahu.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="info-block">
+                        <h3>🌟 Karakteristik Utama</h3>
+                        <ul>
+                            <li><strong>Tekstur:</strong> Bervariasi dari sangat lembut (tahu sutera) hingga padat (tahu putih biasa).</li>
+                            <li><strong>Rasa:</strong> Hambar secara alami, namun menjadi gurih setelah menyerap bumbu.</li>
+                            <li><strong>Aroma:</strong> Aroma khas kedelai yang samar dan segar.</li>
+                        </ul>
+
+                        <h3 style="margin-top:30px;">🇲🇨 Peran dalam Kuliner Indonesia</h3>
+                        <ul>
+                            <li><strong>Lauk Harian:</strong> Sering disandingkan dengan tempe sebagai menu makanan sehari-hari.</li>
+                            <li><strong>Camilan:</strong> Populer digoreng kering dengan isian atau dimakan dengan cabai rawit.</li>
+                            <li><strong>Bahan Utama:</strong> Bagian penting dari ketoprak, gado-gado, dan kupat tahu.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top: 40px;">
+                <div class="col-md-8 col-md-offset-2 text-center">
+                    <p><em>Jika Anda ingin tahu lebih banyak: Apakah Anda mencari resep masakan berbahan tahu? Cara membuat tahu sendiri? Atau informasi diet spesifik menggunakan tahu?</em></p>
+                    <p><small>*AI dapat membuat kesalahan, jadi periksa kembali responsnya</small></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <h2>Informasi Kuliner Nusantara</h2>
+                    <p>© 2025 Zentro Template | Semua informasi disajikan untuk tujuan edukasi</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+
+    <script>
+        // Preloader
+        $(window).load(function() {
+            $('.preloader').fadeOut(1000);
+        });
+
+        // Smooth Scroll
+        $(document).ready(function() {
+            $('a[href*="#"]').on('click', function(e) {
+                e.preventDefault();
+                $('html, body').animate({
+                    scrollTop: $($(this).attr('href')).offset().top - 50
+                }, 500);
+            });
+        });
+    </script>
+
+</body>
+</html>
